@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lead Radar KZ — поиск клиентов</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <main>
+    <header class="hero">
+      <div class="eyebrow"><span></span> LEAD INTELLIGENCE / KZ + RU</div>
+      <h1>LEAD<br><em>RADAR</em></h1>
+      <div>
+        <p>Лови максимально свежие публичные заявки на сайты, лендинги, AI‑видео, AI‑фото, дизайн, монтаж и чат‑боты. Қазақша лиды и разовые проекты — выше остальных.</p>
+        <div class="status" id="status">Проверяем сервер…</div>
+      </div>
+    </header>
+
+    <section class="panel auto-panel">
+      <div>
+        <div class="eyebrow mini"><span></span> AUTOPILOT</div>
+        <h2>Автоскан каждые <b id="autoMinutes">20</b> минут</h2>
+        <p id="autoStatus">Проверяем состояние автосканера…</p>
+      </div>
+      <div class="auto-actions">
+        <button id="autoRunBtn">RUN AUTO SCAN</button>
+        <button class="ghost" id="testEmailBtn">TEST GMAIL</button>
+        <button class="ghost" id="testTelegramBtn">TEST TELEGRAM</button>
+      </div>
+      <div class="auto-grid">
+        <div><span>Следующий скан</span><b id="nextScan">—</b></div>
+        <div><span>Последний результат</span><b id="lastScan">—</b></div>
+        <div><span>Gmail</span><b id="emailStatus">—</b></div>
+        <div><span>Telegram</span><b id="telegramStatus">—</b></div>
+        <div><span>Отправлено в Telegram</span><b id="telegramSentCount">0</b></div>
+        <div><span>Отправлено в Gmail</span><b id="sentCount">0</b></div>
+      </div>
+    </section>
+
+    <section class="panel search-panel">
+      <div class="field grow">
+        <label>Что ищем</label>
+        <input id="query" placeholder='Напр.: "нужен лендинг" OR "ищу AI креатора"' />
+        <small>Оставь пустым — будут использованы готовые RU/KZ запросы.</small>
+      </div>
+      <div class="controls-grid">
+        <div class="field"><label>Язык</label><select id="lang"><option value="all">RU + KZ</option><option value="ru">Русский</option><option value="kk">Қазақша</option></select></div>
+        <div class="field"><label>Свежесть</label><select id="freshness"><option value="hour" selected>⚡ Последний час</option><option value="three_hours">Последние 3 часа</option><option value="day">24 часа</option><option value="week">7 дней</option><option value="all">Без фильтра</option></select></div>
+        <div class="field"><label>Мин. score</label><select id="minScore"><option>15</option><option selected>25</option><option>40</option><option>55</option></select></div>
+      </div>
+      <div class="source-row" id="sources">
+        <label><input type="checkbox" value="threads" checked><span>Threads</span></label>
+        <label><input type="checkbox" value="telegram" checked><span>Telegram</span></label>
+        <label><input type="checkbox" value="vk" checked><span>VK</span></label>
+        <label><input type="checkbox" value="freelance" checked><span>Freelance</span></label>
+        <label><input type="checkbox" value="jobs"><span>Jobs</span></label>
+      </div>
+      <div class="actions">
+        <button id="searchBtn">SCAN NOW <b>↗</b></button>
+        <button class="ghost" id="presetBtn">AI VIDEO PRESET</button>
+        <button class="ghost" id="sitePresetBtn">WEBSITE PRESET</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><b id="resultCount">0</b><span>найдено</span></div>
+      <div><b id="hotCount">0</b><span>горячих 55+ / свежих</span></div>
+      <div><b id="favCount">0</b><span>сохранено</span></div>
+    </section>
+
+    <section class="results-head">
+      <h2>LIVE OPPORTUNITIES</h2>
+      <p id="message">Запусти поиск — самые сильные лиды будут сверху.</p>
+    </section>
+    <section id="results" class="results"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
